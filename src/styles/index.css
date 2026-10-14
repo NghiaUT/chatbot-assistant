@@ -1,0 +1,162 @@
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Color Palette - Dark Crimson Modern (Mặc định) */
+  --bg-app: #12090d;
+  --bg-sidebar: #190c12;
+  --bg-sidebar-hover: #29131e;
+  --bg-sidebar-active: #3a1626;
+  --bg-chat: #150a0f;
+  --bg-header: rgba(21, 10, 15, 0.88);
+  --bg-input: #210f19;
+  --bg-bubble-user: #e11d48;
+  --bg-bubble-ai: #24111b;
+  --bg-bubble-error: #3f0f15;
+  
+  --border-subtle: #341724;
+  --border-focus: #e11d48;
+  --border-error: #f43f5e;
+
+  --text-primary: #fff1f2;
+  --text-secondary: #fecdd3;
+  --text-muted: #9f7582;
+  --text-user: #ffffff;
+  --text-ai: #ffe4e6;
+  --text-error: #fca5a5;
+
+  --badge-mock-bg: rgba(225, 29, 72, 0.18);
+  --badge-mock-text: #fb7185;
+  --badge-mock-border: rgba(225, 29, 72, 0.35);
+
+  --btn-error-bg: #4c0519;
+  --btn-error-text: #fecdd3;
+  --btn-error-border: #9f1239;
+  --btn-error-hover: #881337;
+
+  --color-primary: #e11d48;
+  --color-primary-hover: #be123c;
+  --color-error: #f43f5e;
+  --color-success: #10b981;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.45);
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Theme - Soft Rose & Crimson Palette */
+[data-theme="light"] {
+  --bg-app: #fff5f7;
+  --bg-sidebar: #ffe4e9;
+  --bg-sidebar-hover: #fecdd3;
+  --bg-sidebar-active: #fda4af;
+  --bg-chat: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.9);
+  --bg-input: #fff1f3;
+  --bg-bubble-user: #e11d48;
+  --bg-bubble-ai: #fff1f3;
+  --bg-bubble-error: #fee2e2;
+
+  --border-subtle: #fecdd3;
+  --border-focus: #e11d48;
+  --border-error: #e11d48;
+
+  --text-primary: #4c0519;
+  --text-secondary: #881337;
+  --text-muted: #9f1239;
+  --text-user: #ffffff;
+  --text-ai: #4c0519;
+  --text-error: #991b1b;
+
+  --badge-mock-bg: rgba(225, 29, 72, 0.1);
+  --badge-mock-text: #be123c;
+  --badge-mock-border: rgba(225, 29, 72, 0.25);
+
+  --btn-error-bg: #ffe4e6;
+  --btn-error-text: #9f1239;
+  --btn-error-border: #fecdd3;
+  --btn-error-hover: #fecdd3;
+
+  --shadow-sm: 0 1px 2px 0 rgba(225, 29, 72, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(225, 29, 72, 0.08);
+  --shadow-lg: 0 10px 15px -3px rgba(225, 29, 72, 0.12);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  height: 100dvh;
+  width: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+#root {
+  height: 100%;
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+button {
+  cursor: pointer;
+  user-select: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
