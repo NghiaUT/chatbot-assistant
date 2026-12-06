@@ -1,27 +1,40 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { Bot } from 'lucide-react';
+import React, { useEffect, useRef, useCallback } from 'react';
 import { MessageBubble } from './MessageBubble';
 
 export function MessageList({ messages, isGenerating, onRetry }) {
   const containerRef = useRef(null);
   const bottomMarkerRef = useRef(null);
-  const [shouldAutoScroll, setShouldAutoScroll] = useState(true);
+  const shouldAutoScrollRef = useRef(true);
+  const prevMessageCountRef = useRef(messages.length);
 
   // Kiểm tra xem người dùng có đang ở gần đáy danh sách không
   const handleScroll = useCallback(() => {
     if (!containerRef.current) return;
     const { scrollTop, scrollHeight, clientHeight } = containerRef.current;
-    // Nếu khoảng cách đến đáy <= 120px thì coi như đang ở đáy
-    const isAtBottom = scrollHeight - scrollTop - clientHeight <= 120;
-    setShouldAutoScroll(isAtBottom);
+    shouldAutoScrollRef.current = scrollHeight - scrollTop - clientHeight <= 90;
   }, []);
 
-  // Cuộn xuống đáy nếu shouldAutoScroll = true
+  // Cuộn xuống đáy thông minh: dùng scrollTop trực tiếp khi đang stream để tránh giật
   useEffect(() => {
-    if (shouldAutoScroll && bottomMarkerRef.current) {
+    const isNewMessage = messages.length !== prevMessageCountRef.current;
+    prevMessageCountRef.current = messages.length;
+
+    if (!shouldAutoScrollRef.current || !containerRef.current) {
+      return;
+    }
+
+    if (isGenerating) {
+      containerRef.current.scrollTop = containerRef.current.scrollHeight;
+    } else if (isNewMessage && bottomMarkerRef.current) {
       bottomMarkerRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages, isGenerating, shouldAutoScroll]);
+  }, [messages, isGenerating]);
+
+  const lastMessage = messages[messages.length - 1];
+  const hasActiveAssistantPlaceholder =
+    lastMessage &&
+    lastMessage.role === 'assistant' &&
+    (lastMessage.status === 'thinking' || lastMessage.status === 'answering');
 
   return (
     <div
@@ -37,10 +50,10 @@ export function MessageList({ messages, isGenerating, onRetry }) {
           <MessageBubble key={msg.id} message={msg} onRetry={onRetry} />
         ))}
 
-        {isGenerating && (
+        {isGenerating && !hasActiveAssistantPlaceholder && (
           <div className="message-row assistant">
-            <div className="message-avatar" aria-hidden="true">
-              <Bot size={18} />
+            <div className="message-gutter" aria-hidden="true">
+              <span className="assistant-monogram">C</span>
             </div>
             <div className="message-content-wrapper">
               <div className="message-bubble typing-bubble" aria-label="Đang sinh phản hồi">
@@ -49,7 +62,7 @@ export function MessageList({ messages, isGenerating, onRetry }) {
                 <span className="typing-dot" />
               </div>
               <div className="message-meta">
-                <span>Chatbox đang phản hồi...</span>
+                <span>Đang suy nghĩ</span>
               </div>
             </div>
           </div>

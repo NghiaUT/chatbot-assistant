@@ -9,6 +9,7 @@ export function ChatWindow({
   isGenerating,
   onSendMessage,
   onRetryMessage,
+  onStopGenerating,
   onToggleSidebar,
   theme,
   onToggleTheme,
@@ -53,6 +54,7 @@ export function ChatWindow({
         setInput={setInput}
         onSend={handleSend}
         isGenerating={isGenerating}
+        onStopGenerating={onStopGenerating}
       />
     </main>
   );

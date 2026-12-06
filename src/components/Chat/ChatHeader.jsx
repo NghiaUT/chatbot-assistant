@@ -17,16 +17,10 @@ export function ChatHeader({
           onClick={onToggleSidebar}
           aria-label="Mở danh sách cuộc trò chuyện"
         >
-          <Menu size={20} />
+          <Menu size={18} strokeWidth={1.75} />
         </button>
 
-        <div className="chat-title-info">
-          <h1 className="chat-title">{title || 'Đoạn chat mới'}</h1>
-          <div className="chat-subtitle">
-            <span className="status-indicator" aria-hidden="true" />
-            <span>Trực tuyến • Sẵn sàng hỗ trợ</span>
-          </div>
-        </div>
+        <h1 className="chat-title">{title || 'Đoạn chat mới'}</h1>
       </div>
 
       <div className="chat-header-actions">
@@ -38,7 +32,7 @@ export function ChatHeader({
             aria-label="Tạo đoạn chat mới"
             title="Đoạn chat mới"
           >
-            <Plus size={19} />
+            <Plus size={18} strokeWidth={1.75} />
           </button>
         )}
 
@@ -57,7 +51,11 @@ export function ChatHeader({
               : 'Chuyển sang giao diện tối'
           }
         >
-          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+          {theme === 'dark' ? (
+            <Sun size={17} strokeWidth={1.6} />
+          ) : (
+            <Moon size={17} strokeWidth={1.6} />
+          )}
         </button>
       </div>
     </header>

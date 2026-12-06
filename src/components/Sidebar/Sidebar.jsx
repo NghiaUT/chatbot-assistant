@@ -1,6 +1,6 @@
-import React from "react";
-import { Plus, MessageSquareCode, X, Sparkles, Sun, Moon } from "lucide-react";
-import { ConversationItem } from "./ConversationItem";
+import React from 'react';
+import { Plus, X, Sun, Moon } from 'lucide-react';
+import { ConversationItem } from './ConversationItem';
 
 export function Sidebar({
   conversations,
@@ -14,24 +14,22 @@ export function Sidebar({
 }) {
   return (
     <>
-      {/* Mobile Backdrop Overlay */}
       <div
-        className={`sidebar-overlay ${isOpen ? "active" : ""}`}
+        className={`sidebar-overlay ${isOpen ? 'active' : ''}`}
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Sidebar Panel */}
       <aside
-        className={`sidebar ${isOpen ? "open" : ""}`}
+        className={`sidebar ${isOpen ? 'open' : ''}`}
         aria-label="Danh sách cuộc trò chuyện"
       >
         <div className="sidebar-header">
           <div className="app-brand">
-            <div className="brand-icon" aria-hidden="true">
-              <MessageSquareCode size={20} />
-            </div>
-            <span>Chatbox</span>
+            <span className="brand-mark" aria-hidden="true">
+              C
+            </span>
+            <span className="brand-name">Chat</span>
           </div>
 
           <button
@@ -40,7 +38,7 @@ export function Sidebar({
             onClick={onClose}
             aria-label="Đóng thanh điều hướng"
           >
-            <X size={20} />
+            <X size={18} strokeWidth={1.75} />
           </button>
         </div>
 
@@ -51,7 +49,7 @@ export function Sidebar({
             onClick={onNewChat}
             aria-label="Tạo cuộc hội thoại mới"
           >
-            <Plus size={18} />
+            <Plus size={16} strokeWidth={1.75} />
             <span>Đoạn chat mới</span>
           </button>
         </div>
@@ -69,28 +67,29 @@ export function Sidebar({
         </div>
 
         <div className="sidebar-footer">
-          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-            <Sparkles size={14} style={{ color: "var(--color-primary)" }} />
-            <span>Trợ lý học tập</span>
-          </div>
+          <span className="sidebar-role-label">Trợ lý học tập</span>
 
           <button
             type="button"
             className="sidebar-theme-btn"
             onClick={onToggleTheme}
             aria-label={
-              theme === "dark"
-                ? "Chuyển sang giao diện sáng"
-                : "Chuyển sang giao diện tối"
+              theme === 'dark'
+                ? 'Chuyển sang giao diện sáng'
+                : 'Chuyển sang giao diện tối'
             }
             title={
-              theme === "dark"
-                ? "Chuyển sang giao diện sáng"
-                : "Chuyển sang giao diện tối"
+              theme === 'dark'
+                ? 'Chuyển sang giao diện sáng'
+                : 'Chuyển sang giao diện tối'
             }
           >
-            {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
-            <span>{theme === "dark" ? "Sáng" : "Tối"}</span>
+            {theme === 'dark' ? (
+              <Sun size={15} strokeWidth={1.6} />
+            ) : (
+              <Moon size={15} strokeWidth={1.6} />
+            )}
+            <span>{theme === 'dark' ? 'Sáng' : 'Tối'}</span>
           </button>
         </div>
       </aside>

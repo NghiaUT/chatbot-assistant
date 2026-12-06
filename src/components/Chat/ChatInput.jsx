@@ -1,20 +1,23 @@
 import React, { useRef, useEffect } from 'react';
-import { Send } from 'lucide-react';
+import { ArrowUp, Square } from 'lucide-react';
 
 export function ChatInput({
   input,
   setInput,
   onSend,
   isGenerating,
+  onStopGenerating,
 }) {
   const textareaRef = useRef(null);
 
-  // Tự động căn chỉnh chiều cao textarea theo nội dung
+  // Tự động căn chỉnh chiều cao textarea theo nội dung, ẩn thanh cuộn khi chưa vượt trần
   useEffect(() => {
-    if (textareaRef.current) {
-      textareaRef.current.style.height = 'auto';
-      const scrollHeight = textareaRef.current.scrollHeight;
-      textareaRef.current.style.height = `${Math.min(scrollHeight, 160)}px`;
+    const el = textareaRef.current;
+    if (el) {
+      el.style.height = 'auto';
+      const scrollHeight = el.scrollHeight;
+      el.style.height = `${Math.min(scrollHeight, 160)}px`;
+      el.style.overflowY = scrollHeight > 160 ? 'auto' : 'hidden';
     }
   }, [input]);
 
@@ -39,8 +42,8 @@ export function ChatInput({
             className="chat-textarea"
             placeholder={
               isGenerating
-                ? 'Chat đang suy nghĩ câu trả lời...'
-                : 'Hỏi Chat bất cứ điều gì về bài học, ý tưởng, thắc mắc... (Enter gửi, Shift + Enter xuống dòng)'
+                ? 'Chat đang trả lời...'
+                : 'Đặt câu hỏi về bài học...'
             }
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -50,30 +53,38 @@ export function ChatInput({
             aria-label="Nội dung tin nhắn"
           />
 
-          <button
-            type="button"
-            className="send-button"
-            onClick={handleSend}
-            disabled={!input.trim() || isGenerating}
-            aria-label="Gửi tin nhắn"
-            title="Gửi tin nhắn (Enter)"
-          >
-            <Send size={16} />
-          </button>
+          {isGenerating ? (
+            <button
+              type="button"
+              className="send-button stop-button"
+              onClick={onStopGenerating}
+              aria-label="Dừng phản hồi"
+              title="Dừng phản hồi"
+            >
+              <Square size={13} fill="currentColor" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="send-button"
+              onClick={handleSend}
+              disabled={!input.trim()}
+              aria-label="Gửi tin nhắn"
+              title="Gửi tin nhắn (Enter)"
+            >
+              <ArrowUp size={16} strokeWidth={2} />
+            </button>
+          )}
         </div>
 
         <div className="input-footer">
           <div className="keyboard-hints">
             <span className="keyboard-hint">
-              <kbd>Enter</kbd> gửi tin
+              <kbd>Enter</kbd> gửi
             </span>
             <span className="keyboard-hint">
               <kbd>Shift</kbd> + <kbd>Enter</kbd> xuống dòng
             </span>
-          </div>
-
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-            Chat • Trợ lý học tập thông minh
           </div>
         </div>
       </div>

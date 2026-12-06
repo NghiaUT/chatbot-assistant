@@ -1,5 +1,4 @@
 import React from 'react';
-import { MessageSquare } from 'lucide-react';
 
 export function ConversationItem({ conversation, isActive, onSelect }) {
   return (
@@ -10,8 +9,9 @@ export function ConversationItem({ conversation, isActive, onSelect }) {
       aria-label={`Cuộc hội thoại: ${conversation.title}`}
       aria-current={isActive ? 'true' : 'false'}
     >
-      <MessageSquare className="conversation-icon" size={16} aria-hidden="true" />
-      <span className="conversation-title">{conversation.title || 'Hội thoại không tên'}</span>
+      <span className="conversation-title">
+        {conversation.title || 'Đoạn chat mới'}
+      </span>
     </button>
   );
 }
